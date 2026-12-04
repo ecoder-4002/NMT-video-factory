@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>静帧分镜 · 审片台</title><link rel="stylesheet" href="/boards.css"></head>
+<body><nav><a href="/">← 审片台</a><span>分镜与样片</span><select id="sets" aria-label="选择分镜或样片" hidden></select></nav>
+<main><p id="episode"></p><h1 id="title">分镜与样片</h1><div id="motion" hidden><video controls playsinline preload="metadata" aria-label="动效样片"></video><div id="motionControls" class="transport"></div></div><section id="stillPlayer" hidden aria-label="静帧随原声播放">
+<button type="button" id="stillFrame" class="frame" aria-label="放大并圈注当前静帧"><img id="stillImage" alt=""></button>
+<p id="stillCue"></p>
+</section><div id="audioTools" class="transport" hidden><button id="listen" type="button">播放这段口播</button><output id="time"></output><input id="stillSeek" type="range" hidden min="0" step="0.01" value="0" aria-label="静帧口播播放位置"><a id="overview" hidden>查看整组大图 ↗</a></div><audio id="audio" preload="metadata"></audio><p id="status" role="status"></p><div id="beats"></div></main>
+<dialog id="zoom"><div class="dialoghead"><strong id="zoomTitle"></strong><button id="close">关闭</button></div>
+<div id="stage"><img id="full" alt=""><canvas id="ink" aria-label="拖动画笔圈注" width="1920" height="1080"></canvas></div>
+<p id="detail"></p><p id="history"></p>
+<form id="note"><label for="message">修改意见</label><textarea id="message" rows="2" placeholder="可以直接写意见，也可以在图上圈注"></textarea><div class="actions"><button id="undo" type="button">撤销一笔</button><strong id="result" role="status"></strong><button id="send" type="submit">保存到审片台</button></div></form>
+</dialog><script src="/boards.js"></script></body></html>

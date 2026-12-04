@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>起点、变化、落点</title>
+  <link rel="stylesheet" href="../engine/lib/base.css">
+  <script src="timeline.js"></script>
+  <script>window.CFG = {end: exampleTimeline.end};</script>
+</head>
+<body>
+  <div id="stage"></div>
+  <script src="../engine/lib/engine.js"></script>
+  <script src="shots.js"></script>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (query.get('render') !== '1') window.ready.then(() => renderAt(Number(query.get('t') ?? 0)));
+  </script>
+</body>
+</html>

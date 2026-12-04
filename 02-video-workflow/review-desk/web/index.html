@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>审片台</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+  <header><strong>审片台</strong><a href="/boards" style="color:inherit">分镜与样片</a><button id="voiceToggle" aria-expanded="false">A 修音</button><button id="releaseBtn" hidden>通过这版 · 出成片</button><span id="releaseStatus"></span><span id="connection">正在连接</span><span id="banner" role="status"></span><span class="hint">空格播放 · ← → 逐帧 · ↑ ↓ 换镜 · C 对比</span></header>
+  <main>
+    <section class="workspace">
+      <!-- Audio alone owns global time. videoA/B alternate current and preload.
+           The third video exists only for the optional side-by-side comparison. -->
+      <div id="screen" tabindex="0" aria-label="审片画面，按空格播放或暂停">
+        <div id="mainPane" class="pane">
+          <video id="videoA" muted playsinline preload="auto"></video>
+          <video id="videoB" muted playsinline preload="auto"></video>
+          <canvas id="annotation" width="1920" height="1080" aria-label="圈注画布"></canvas>
+          <span id="versionBadge" class="badge">载入中</span>
+        </div>
+        <div id="comparePane" class="pane" hidden><video id="compareVideo" muted playsinline preload="auto"></video><span id="compareBadge" class="badge"></span></div>
+        <div id="loading" hidden>载入片段…</div>
+      </div>
+      <audio id="audio" preload="auto" src="/media/audio.m4a"></audio>
+      <div class="transport">
+        <button id="play">播放</button><output id="clock">00:00.000 / 00:00.000</output>
+        <button id="loop" aria-pressed="false">L 循环当前镜</button>
+        <span class="speeds"><button data-speed="0.5">0.5×</button><button data-speed="1" class="selected">1×</button><button data-speed="1.5">1.5×</button></span>
+        <button id="compare" disabled>C 上一版</button><button id="split" disabled>并排</button>
+      </div>
+      <!-- Segment widths are k1-k0, exactly matching the global frame grid. -->
+      <div id="timeline" tabindex="0" aria-label="全片时间轴"><div id="segments"></div><div id="chapters"></div><div id="playhead"></div></div>
+      <div class="legend"><span data-status="none">未标记</span><span data-status="待改">待改</span><span data-status="改中">改中</span><span data-status="待看">待看</span><span data-status="通过">通过</span></div>
+      <div class="tools" aria-label="圈注工具"><button data-tool="ellipse" class="selected">1 椭圆圈</button><button data-tool="arrow">2 箭头</button><button data-tool="rect">3 矩形</button><button data-tool="pen">4 自由笔</button><button id="undo">Z 撤销</button><button id="clear">清空</button><label><input id="global" type="checkbox">全片同类都改</label><label class="assignee">交给 <select id="assignee" title="选择手动处理或交给 Codex 自动改代码"><option value="manual">手动</option><option value="codex">Codex</option></select></label></div>
+      <form id="noteForm"><textarea id="noteText" rows="3" placeholder="写下修改要求，回车发送，Shift+回车换行" aria-label="修改意见"></textarea><button id="send" type="submit">发送意见 ↵</button></form>
+      <p class="hint">在画面上按下即可暂停圈注。意见发送后保持暂停，按空格继续。</p>
+    </section>
+    <aside>
+      <section id="shotInfo"><h2>当前镜</h2><div id="shotHeading"></div><p id="shotTime"></p><p id="shotVo"></p><div id="versions"></div><div id="reviewActions" hidden><button id="approve">通过</button><button id="revise">再改</button></div><form id="reopenForm" hidden><textarea id="reopenText" rows="2" placeholder="补充要求，回车发送"></textarea><button type="submit">发送补充</button></form></section>
+      <section class="notesPanel"><div class="notesHeading"><h2>意见</h2><select id="filter" aria-label="筛选意见"><option value="all">全部</option><option value="open">未完成</option><option value="review">待看</option></select></div><div id="notes"></div></section>
+    </aside>
+  </main>
+  <div id="toast" role="status"></div>
+  <section id="voicePanel" hidden aria-label="干口播修音" tabindex="-1">
+    <div class="voiceBar"><strong>干口播修音</strong><button id="voiceClose">关闭</button><button id="voiceAB">B 修改后</button><button id="voiceSpectrum" hidden>频谱图</button><button id="voicePlay">空格 播放</button><button id="voiceRegion">Enter 播选区</button><button id="voiceLoop" aria-pressed="false">L 循环</button><button id="voiceContext" hidden>前后各 2 秒</button><button id="voiceUndo">撤销</button><button id="voiceRedo">重做</button><button id="voiceApply">保存并应用</button></div>
+    <p id="voiceStatus" role="status">正在读取配置…</p>
+    <div id="voiceBody" hidden><div class="voiceGrid"><div class="voiceMain">
+      <div class="voiceBar"><label hidden>视窗 <input id="voiceSpan" type="number" min="0.3" max="60" step="0.1" value="6"> 秒</label><label hidden><input id="voiceSnap" type="checkbox">吸附过零点</label><label hidden><input id="voicePan" type="checkbox">拖动平移</label><label hidden>淡变 <input id="voiceFade" type="number" min="0" max="50" step="1" value="5"> ms</label><label>关联意见 <input id="voiceNote" placeholder="N020"></label></div>
+      <canvas id="voiceWave" height="290" aria-label="干口播波形，拖选；Shift 拖动平移" tabindex="0"></canvas>
+      <output id="voiceSelection"></output><p class="hint">在波形上拖选 → 按 Delete 删掉。删掉的时长自动补在旁边最近的停顿里，画面、字幕不会错位。滚轮缩放，Shift+拖动平移，Cmd+Z 撤销。</p>
+      <div class="voiceBar"><button id="voiceDelete">Delete 删除选区</button><button id="voiceTone">换成底噪（原地静掉）</button><button id="voiceReplace" hidden>用别处的音替换</button><button id="voiceUseSource" hidden>使用这个来源</button><button id="voiceMove" hidden>挪动选区（方向键或拖动）</button><label hidden>增益 <input id="voiceGain" type="number" min="-120" max="36" step="1" value="-3"> dB</label><button id="voiceGainApply" hidden>应用增益</button><button id="voiceCancel" hidden>取消当前操作</button></div>
+      <p id="voicePrompt" role="status"></p><div class="voiceBar" hidden><input id="voiceSearch" placeholder="按字找来源，例如 千" aria-label="搜索逐字表"><button id="voiceFind">搜索</button></div><div id="voiceResults"></div>
+    </div><div class="voiceSide"><h2>编辑窗口</h2><div id="voiceEdits"></div></div></div></div>
+  </section>
+  <script src="/voice-model.js"></script><script src="/app.js"></script><script src="/voice.js"></script>
+</body></html>

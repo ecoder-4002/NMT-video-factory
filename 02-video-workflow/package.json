@@ -1,0 +1,11 @@
+{
+  "name": "video-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

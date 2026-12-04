@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8">
+  <title>新一期镜头</title>
+  <script>
+    const LIB = "..";
+    window.CFG = {end: 4, subs: null};
+    document.write('<link rel="stylesheet" href="' + LIB + '/lib/base.css">');
+  </script>
+</head>
+<body>
+  <div id="stage"></div>
+  <div id="subs"></div>
+  <script>
+    for (const file of ['engine.js', 'kit.js', 'kit-card.js']) {
+      document.write('<script src="' + LIB + '/lib/' + file + '"><\/script>');
+    }
+  </script>
+  <script src="shots.js"></script>
+  <script>
+    const query = new URLSearchParams(location.search);
+    if (query.get('render') !== '1') window.ready.then(() => renderAt(Number(query.get('t') ?? 0)));
+  </script>
+</body>
+</html>
