@@ -6,3 +6,4 @@ outputs/
 *.mp4
 *.wav
 *.safetensors
+!03-uncut-listening-report/assets/voice/ref.wav

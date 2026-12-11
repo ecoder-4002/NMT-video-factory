@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>年度听歌报告 · 未删减版</title>
+<style>
+  html, body { margin: 0; background: #000; color: #e8e2d6; font: 14px/1.5 "PingFang SC", "Microsoft YaHei", sans-serif; }
+  #wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 16px; }
+  #cv { height: min(82vh, 1440px); aspect-ratio: auto; background: #030407; box-shadow: 0 0 40px rgba(0, 0, 0, .8); }
+  #bar { display: flex; gap: 10px; align-items: center; width: min(92vw, 720px); }
+  #bar button { background: #1c1d22; color: #f3efe6; border: 1px solid #3a3b42; border-radius: 6px; padding: 6px 14px; cursor: pointer; font: inherit; }
+  #bar button:disabled { opacity: .5; cursor: default; }
+  #seek { flex: 1; }
+  #clock { font-variant-numeric: tabular-nums; min-width: 92px; text-align: right; color: #a9a39a; }
+  #tip { color: #7d786f; font-size: 12px; width: min(92vw, 720px); }
+  body.render #bar, body.render #tip { display: none; }
+  body.render #wrap { padding: 0; }
+  body.render #cv { height: auto; box-shadow: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv"></canvas>
+  <div id="bar">
+    <button id="play">播放 / 暂停</button>
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <span id="clock">0:00</span>
+    <button id="rec">导出视频（实时录制）</button>
+  </div>
+  <div id="tip">空格键播放 / 暂停。「导出视频」会从头实时播一遍并录下来（画面 + 声音），录完自动下载；录制时别切走这个标签页。想要逐帧、更稳的导出，用 render.mjs（见 SKILL.md）。</div>
+</div>
+<script src="story.js"></script>
+<script src="timing.js"></script>
+<script src="audio.js"></script>
+<!-- 3D 星图（three.js，MIT，在 vendor/）。浏览器没有 WebGL、或地址后面加 ?2d=1 时，用 player.js 里的 2D 版 -->
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script>window.STAGE3D = new Promise(r => window.__stage3d = r);</script>
+<script type="module">
+if (new URLSearchParams(location.search).has('2d')) window.__stage3d(null);
+else try {
+  const SANS = '"PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif', SERIF = '"Songti SC","STSong","Noto Serif CJK SC","Noto Serif SC","SimSun",serif';
+  try { await Promise.all([document.fonts.load(`900 100px ${SERIF}`, '未删减版年度'), document.fonts.load(`900 100px ${SANS}`, '未删减版年度'), document.fonts.load('800 100px "Helvetica Neue",Arial', '0123456789')]); } catch (e) {}
+  const E = await import('./stage3d.js'); await E.loadCovers();
+  const sc = await import('./scenes3d.js'); sc.build(); window.__stage3d(E);
+} catch (e) { console.error('3D 星图没起来，改用 2D 版：', e); window.__stage3d(null); }
+</script>
+<script src="player.js"></script>
+</body>
+</html>

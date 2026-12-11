@@ -1,0 +1,32 @@
+{
+ "champions": [
+  "2026-06",
+  "2026-10"
+ ],
+ "moments": [
+  {
+   "kind": "holiday",
+   "at": "2026-02-14T02:11:40"
+  },
+  {
+   "kind": "pair",
+   "at": "2026-04-15T03:42:34"
+  }
+ ],
+ "name_egg": {
+  "title": "流星",
+  "name": "ShoooooooootingStar"
+ },
+ "skip": [],
+ "custom": [
+  {
+   "after": "C17",
+   "id": "C18",
+   "text": "你看，连你现在的名字，都藏在它的歌词里。",
+   "scene": "name",
+   "focus": {
+    "name": "365天我经常是lonly"
+   }
+  }
+ ]
+}
