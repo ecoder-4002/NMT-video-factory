@@ -1,0 +1,44 @@
+{
+ "_说明": "没有导出功能的平台（例如 QQ 音乐、酷狗、汽水音乐）用这个文件：照着 App 里的年度报告/听歌排行，把能看到的数字抄进来。下面的数字是示例，全部换成你自己的；看不到的项直接删掉那一行，不要编。",
+ "kind": "ulr.manual",
+ "platform_name": "QQ音乐",
+ "year": 2026,
+ "nickname": "你现在的昵称",
+ "data_end": "2026-12-08",
+ "_data_end": "数据截止到哪一天（年度报告生成的日期，或你抄数字的那天）",
+ "total_minutes": 38620,
+ "days_listened": 301,
+ "latest_night": "03:47",
+ "_latest_night": "年度报告里「最晚的一次听歌」的时间，24 小时制",
+ "account_created": "2016-09-01",
+ "songs_alltime": 8890,
+ "monthly_minutes": {
+  "2026-01": 3810, "2026-02": 3555, "2026-03": 4302, "2026-04": 4120,
+  "2026-05": 3660, "2026-06": 3471, "2026-07": 2903, "2026-08": 2630,
+  "2026-09": 2511, "2026-10": 2960, "2026-11": 3050
+ },
+ "_monthly_minutes": "每个月听了多少分钟。只抄过完的月份；App 只给小时就乘 60",
+ "top_songs": [
+  {"title": "示例歌名一", "artist": "示例歌手A", "count": 186},
+  {"title": "示例歌名二", "artist": "示例歌手B", "count": 142},
+  {"title": "示例歌名三", "artist": "示例歌手A", "count": 120},
+  {"title": "示例歌名四", "artist": "示例歌手C", "count": 97},
+  {"title": "示例歌名五", "artist": "示例歌手D", "count": 88}
+ ],
+ "_top_songs": "年度听歌排行，次数照抄；能抄多少抄多少，越多越好",
+ "top_artists": [
+  {"artist": "示例歌手A", "count": 610, "minutes": 2210},
+  {"artist": "示例歌手B", "count": 402},
+  {"artist": "示例歌手C", "count": 233}
+ ],
+ "monthly_top_songs": {
+  "2026-01": [{"title": "示例歌名二", "artist": "示例歌手B", "count": 31}],
+  "2026-02": [{"title": "示例歌名一", "artist": "示例歌手A", "count": 28}]
+ },
+ "_monthly_top_songs": "可选：每月最常听的歌（App 有月报才填）",
+ "monthly_top_artists": {
+  "2026-01": [{"artist": "示例歌手A", "count": 88}],
+  "2026-02": [{"artist": "示例歌手A", "count": 61}]
+ },
+ "notes": ["手抄自 QQ 音乐 2026 年度听歌报告"]
+}
