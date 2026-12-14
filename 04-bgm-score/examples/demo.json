@@ -1,0 +1,57 @@
+{
+ "title": "示例：38 秒，悬念 → 片名 → 讲解 → 收尾",
+ "duration": 38.0,
+ "sections": [
+  {
+   "id": "钩子", "start": 0, "end": 10.667, "bpm": 90, "key": "D 小调", "mood": "悬念、有点狡黠，像钟在走", "level": -1.5,
+   "chords": ["Dm", "Dm", "Bb", "A"],
+   "tracks": [
+    {"inst": "viola_pizz", "grid": 0.5, "rhythm": ["x-xxx-xx", "x-xxxx-x"], "tones": [0, 2, 1, 2, 3, 1], "from": "D4", "hold": 0.3, "vel": -22},
+    {"inst": "bass_pizz", "grid": 1, "rhythm": "x--o", "tones": "root", "from": "D2", "hold": 0.5, "vel": -29},
+    {"inst": "cello_sus", "grid": 4, "rhythm": "x", "tones": "root", "from": "A2", "hold": 4, "vel": -34},
+    {"inst": "harp", "grid": 1, "rhythm": ["--x-", "---x"], "tones": [2], "from": "D5", "hold": 1, "vel": -25}
+   ]
+  },
+  {
+   "id": "片名", "start": 10.667, "end": 13.333, "bpm": 90, "key": "D 小调", "mood": "第一次满", "level": 3,
+   "chords": ["Dm"],
+   "tracks": [
+    {"inst": "cello_sus", "grid": 4, "rhythm": "X", "tones": "chord", "voices": 3, "from": "D3", "hold": 4, "vel": -22}
+   ],
+   "hits": [
+    {"at": 10.667, "inst": "bass_drum", "hold": 1.2, "vel": -17},
+    {"at": 10.667, "inst": "bass_pizz", "note": "D2", "hold": 1.5, "vel": -18},
+    {"at": 10.667, "inst": "harp", "note": ["D3", "A3", "D4", "F4", "A4", "D5", "F5", "A5"], "strum": 0.08, "hold": 1.2, "vel": -19}
+   ]
+  },
+  {
+   "id": "讲解", "start": 13.333, "end": 32.533, "bpm": 100, "key": "F 大调", "mood": "好奇、舒展，稳稳往前",
+   "chords": ["F", "Dm7", "Bb", "Csus4"],
+   "tracks": [
+    {"inst": "harp", "grid": 0.5, "rhythm": ["xoxoxoxo", "xoxoxoxo", "xoxoxo-o", "xoxox-xo", "xo-oxoxo", "x-xoxoxo", "xoxoxoxo", "xoxox---"], "tones": [[0, 2, 1, 2, 3, 2, 1, 2], [0, 1, 2, 3, 4, 3, 2, 1], [0, 2, 3, 2, 4, 3, 2, 1]], "from": "F3", "hold": 0.9, "vel": -21},
+    {"inst": "bass_pizz", "grid": 0.5, "rhythm": ["x---x---", "x--ox---"], "tones": "root", "from": "F2", "hold": 0.8, "vel": -24},
+    {"inst": "cello_sus", "grid": 4, "rhythm": "x", "tones": "chord", "voices": 2, "from": "A3", "hold": 4, "vel": -33},
+    {"inst": "lofi_rim", "grid": 0.5, "rhythm": ["--x---x-", "--x---xo"], "vel": -33},
+    {"inst": "lofi_shaker", "grid": 0.5, "rhythm": "oxoxoxox", "vel": -36, "start": 22.933},
+    {"inst": "viola_pizz", "grid": 0.5, "rhythm": ["---x--x-", "-x-x--x-"], "tones": [2, 3, 1], "from": "F4", "hold": 0.3, "vel": -27, "start": 22.933}
+   ]
+  },
+  {
+   "id": "收尾", "start": 32.533, "end": 38.0, "bpm": 80, "key": "F 大调", "mood": "轻轻放下", "level": -2,
+   "chords": ["Fmaj9"], "bars_per_chord": 4,
+   "tracks": [
+    {"inst": "cello_sus", "grid": 4, "rhythm": ["x", "-"], "tones": "chord", "voices": 2, "from": "F3", "hold": 6, "vel": -28}
+   ],
+   "hits": [
+    {"at": 32.533, "inst": "harp", "note": ["F3", "C4", "A4", "E5", "G5"], "strum": 0.16, "hold": 3, "vel": -22},
+    {"at": 34.783, "inst": "harp", "note": ["F2", "C6"], "hold": 2.5, "vel": -25}
+   ]
+  }
+ ],
+ "cues": [
+  {"at": 10.667, "what": "片名出现"},
+  {"at": 13.333, "what": "进正文"},
+  {"at": 32.533, "what": "最后一句"}
+ ],
+ "silence": []
+}
